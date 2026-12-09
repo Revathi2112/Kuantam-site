@@ -1,0 +1,66 @@
+/* Key Features — icon tiles + showcase card */
+.features { background: #fff; overflow: clip; }
+.features::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(40% 45% at 0% 0%, var(--blush), transparent 70%), radial-gradient(45% 50% at 100% 100%, var(--lilac), transparent 70%);
+}
+.features .wrap { position: relative; }
+.kf { display: grid; gap: 24px; margin-top: clamp(36px, 5vw, 56px); }
+@media (min-width: 960px) { .kf { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 32px; align-items: stretch; } }
+
+/* Tiles */
+.kf-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 560px) { .kf-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kf-tab {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 118px;
+  padding: 16px; text-align: left; cursor: pointer; font: inherit; color: var(--ink);
+  background: #fff; border: 1.5px solid var(--line); border-radius: 20px;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+.kf-tab:hover { transform: translateY(-3px); border-color: var(--violet); box-shadow: var(--shadow); }
+.kf-tab-ic {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px;
+  color: var(--violet-text); background: var(--mist); transition: background-color 0.3s, color 0.3s;
+}
+.kf-tab-ic svg { width: 22px; height: 22px; }
+.kf-tab-n { position: absolute; top: 14px; right: 16px; font: 700 0.75rem var(--font-display); letter-spacing: 0.12em; color: var(--magenta-text); }
+.kf-tab-t { font: 600 0.9375rem / 1.25 var(--font-display); }
+.kf-tab.is-active { color: #fff; background: var(--grad-deep); border-color: transparent; box-shadow: var(--shadow); }
+.kf-tab.is-active .kf-tab-ic { color: #fff; background: rgba(255, 255, 255, 0.22); }
+.kf-tab.is-active .kf-tab-n { color: #fff; }
+.kf-tab:focus-visible { outline-offset: 3px; }
+
+/* Showcase card (light) */
+.kf-panel {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; overflow: hidden;
+  min-height: 320px; padding: clamp(26px, 4vw, 44px);
+  border: 1px solid var(--line); border-radius: 28px;
+  background: linear-gradient(150deg, #fff, var(--mist) 55%, var(--blush)); box-shadow: var(--shadow);
+}
+.kf-gem { position: absolute; right: -70px; top: -60px; width: 340px; color: var(--violet); opacity: 0.1; pointer-events: none; }
+.kf-badge {
+  position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 24px;
+  background: var(--grad-deep); transform: rotate(45deg); box-shadow: 0 18px 30px -12px rgba(168, 48, 127, 0.7);
+  animation: kf-pop 0.5s var(--ease);
+}
+.kf-badge-in { display: grid; place-items: center; color: #fff; transform: rotate(-45deg); }
+.kf-badge-in svg { width: 34px; height: 34px; }
+.kf-text { position: relative; animation: kf-swap 0.5s var(--ease); }
+.kf-text h3 { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.125rem); line-height: 1.12; }
+.kf-text p { max-width: 32rem; margin-top: 12px; color: var(--text-soft); }
+
+.kf-ctrl { position: relative; display: flex; align-items: center; gap: 12px; }
+.kf-count { font: 700 0.8125rem var(--font-display); letter-spacing: 0.12em; color: var(--magenta-text); }
+.kf-dots { display: flex; flex: 1; align-items: center; gap: 6px; }
+.kf-dots i { width: 8px; height: 8px; border-radius: 8px; background: rgba(127, 63, 152, 0.22); transition: width 0.4s var(--ease), background 0.4s; }
+.kf-dots i.is-on { width: 28px; background: var(--grad); }
+.kf-arrow {
+  display: grid; place-items: center; flex: none; width: 42px; height: 42px; padding: 0; cursor: pointer;
+  color: var(--violet-text); background: #fff; border: 1.5px solid var(--violet); border-radius: 50%;
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.kf-arrow svg { width: 20px; height: 20px; }
+.kf-arrow:hover { color: #fff; background: var(--grad-deep); border-color: transparent; }
+
+@keyframes kf-swap { from { opacity: 0; transform: translateY(12px); } }
+@keyframes kf-pop { from { opacity: 0; transform: rotate(45deg) scale(0.8); } }

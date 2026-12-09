@@ -1,0 +1,41 @@
+/* Scroll-to-top */
+.scroll-top {
+  position: fixed; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px); z-index: 40;
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0; cursor: pointer;
+  color: #fff; background: var(--grad-deep); border: 0; border-radius: 50%;
+  box-shadow: 0 14px 30px -12px rgba(127, 63, 152, 0.7);
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s;
+}
+.scroll-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.scroll-top:hover { filter: brightness(1.1); }
+.scroll-top-ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scroll-top-track, .scroll-top-progress { fill: none; stroke-width: 2.5; }
+.scroll-top-track { stroke: rgba(255, 255, 255, 0.3); }
+.scroll-top-progress { stroke-linecap: round; transition: stroke-dashoffset 0.15s linear; }
+.scroll-top-icon { position: relative; width: 22px; height: 22px; }
+
+/* Toast */
+.toasts { position: fixed; z-index: 90; right: clamp(12px, 3vw, 28px); bottom: clamp(12px, 3vw, 28px); left: clamp(12px, 3vw, auto); max-width: 420px; margin-left: auto; }
+.toast {
+  position: relative; display: flex; align-items: flex-start; gap: 14px; overflow: hidden;
+  padding: 18px 18px 20px; color: var(--text); background: #fff;
+  border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(26, 15, 34, 0.5);
+  animation: toast-in 0.45s var(--ease);
+}
+.toast.out { opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.3s; }
+.t-ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; color: #fff; }
+.ok .t-ic { background: var(--grad); }
+.er .t-ic { background: #b3261e; }
+.t-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.t-tx { flex: 1; min-width: 0; }
+.t-tx strong { display: block; font: 700 1rem var(--font-display); color: var(--ink); }
+.t-tx p { margin-top: 2px; font-size: 0.9375rem; line-height: 1.5; color: var(--text-soft); }
+.t-x { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; cursor: pointer; color: var(--text-soft); background: none; border: 0; border-radius: 50%; }
+.t-x:hover { background: var(--mist); color: var(--ink); }
+.t-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.t-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--grad); transform-origin: left; animation: toast-timer 6.5s linear forwards; }
+.er .t-bar { background: #b3261e; }
+.toast:hover .t-bar, .toast:focus-within .t-bar { animation-play-state: paused; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes toast-timer { to { transform: scaleX(0); } }

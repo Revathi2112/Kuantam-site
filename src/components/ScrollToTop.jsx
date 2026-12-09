@@ -52,8 +52,8 @@ export default function ScrollToTop() {
       >
         <defs>
           <linearGradient id="scrollTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#7F3F98" />
-            <stop offset="100%" stopColor="#C42B8F" />
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#ffffff" />
           </linearGradient>
         </defs>
         <circle

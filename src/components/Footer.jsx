@@ -1,5 +1,6 @@
 import { useState } from "react";
 import GemMark from "./GemMark";
+import Logo from "./Logo";
 import { SOCIAL_ICONS, MailIcon } from "./icons";
 import { EMAIL, SOCIAL, SUBSCRIBE, COPYRIGHT, NAV } from "../content";
 import config from "../config";
@@ -67,127 +68,99 @@ export default function Footer() {
   return (
     <footer className="ft" id="contact">
       <Toast toast={toast} onClose={() => setToast(null)} />
-      {/* Subtle brand watermark */}
-      <GemMark className="ft-gem" />
 
-      {/* Main Light Footer Container */}
-      <div className="ft-in">
-        {/* Left: Brand, Email & Social Links */}
-        <div className="ft-brand">
-          <a className="ft-logo" href="/" aria-label="Kuantam Solutions home">
-            <img alt="Kuantam Solutions" src="/KuantomSol-02.png" />
-          </a>
-          <a className="ft-mail" href={`mailto:${EMAIL}`}>
-            <MailIcon />
-            <span>{EMAIL}</span>
-          </a>
-          <div className="ft-soc">
-            {SOCIAL.map(([n, h]) => (
-              <a
-                key={n}
-                href={h}
-                aria-label={n}
-                target="_blank"
-                rel="noopener noreferrer"
+      <div className="wrap">
+        {/* Subscribe panel */}
+        <section className="ft-sub" aria-labelledby="ft-sub-title">
+          <GemMark className="ft-sub-gem" />
+          <div className="ft-sub-copy">
+            <h2 id="ft-sub-title">{SUBSCRIBE.title}</h2>
+            <p>{SUBSCRIBE.body}</p>
+          </div>
+          <div className="ft-sub-form">
+            <form className={`ft-form${done ? " is-done" : ""}`} noValidate onSubmit={submit}>
+              <span className="ft-form-ic" aria-hidden="true">
+                <MailIcon />
+              </span>
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                value={done ? "" : email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status === "error") setStatus("idle");
+                }}
+                disabled={done || status === "sending"}
+                placeholder={done ? "Thank you for subscribing!" : "Enter your email address"}
+                aria-label="Email address"
+                aria-invalid={status === "error" ? "true" : "false"}
+                aria-describedby="ft-msg"
+              />
+              <input
+                className="hp"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={trap}
+                onChange={(e) => setTrap(e.target.value)}
+              />
+              <button
+                type="submit"
+                disabled={done || status === "sending"}
+                aria-label={done ? "Subscribed" : status === "sending" ? "Sending" : "Subscribe"}
               >
-                {SOCIAL_ICONS[n]}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {done ? (
+                    <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  ) : (
+                    <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                  )}
+                </svg>
+              </button>
+            </form>
+            <p id="ft-msg" className={`ft-msg${status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
+              {status === "error" ? msg : ""}
+            </p>
+          </div>
+        </section>
+
+        {/* Brand, contact and navigation */}
+        <div className="ft-grid">
+          <div className="ft-brand">
+            <a className="ft-logo" href="/" aria-label="Kuantam Solutions home">
+              <Logo />
+            </a>
+            <a className="ft-mail" href={`mailto:${EMAIL}`}>
+              <MailIcon />
+              <span>{EMAIL}</span>
+            </a>
+            <div className="ft-soc">
+              {SOCIAL.map(([n, h]) => (
+                <a key={n} href={h} aria-label={n} target="_blank" rel="noopener noreferrer">
+                  {SOCIAL_ICONS[n]}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <nav className="ft-nav" aria-label="Footer navigation">
+            {NAV.map(([t, h]) => (
+              <a key={t} href={h} className="ft-nav-link">
+                <span>{t}</span>
               </a>
             ))}
-          </div>
+          </nav>
         </div>
 
-        {/* Middle: Header Navigation Links (Two-Column Layout) */}
-        <nav className="ft-nav" aria-label="Footer navigation">
-          {NAV.map(([t, h]) => (
-            <a key={t} href={h} className="ft-nav-link">
-              <span className="ft-nav-dot" aria-hidden="true" />
-              <span>{t}</span>
-            </a>
-          ))}
-        </nav>
-
-        {/* Right: Pill Email Subscription */}
-        <div className="ft-sub">
-          <h3>{SUBSCRIBE.title}</h3>
-          <p>{SUBSCRIBE.body}</p>
-          <form
-            className={`ft-form${done ? " is-done" : ""}`}
-            noValidate
-            onSubmit={submit}
-          >
-            <span className="ft-form-ic" aria-hidden="true">
-              <MailIcon />
-            </span>
-            <input
-              type="email"
-              name="email"
-              value={done ? "" : email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (status === "error") setStatus("idle");
-              }}
-              disabled={done || status === "sending"}
-              placeholder={
-                done ? "Thank you for subscribing!" : "Enter your email address"
-              }
-              aria-label="Email address"
-              aria-invalid={status === "error" ? "true" : "false"}
-            />
-            <input
-              className="hp"
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              value={trap}
-              onChange={(e) => setTrap(e.target.value)}
-            />
-            <button
-              type="submit"
-              disabled={done || status === "sending"}
-              aria-label={done ? "Subscribed" : status === "sending" ? "Sending" : "Subscribe"}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                {done ? (
-                  <path
-                    d="M5 12.5l4.5 4.5L19 7.5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                ) : (
-                  <path
-                    d="M5 12h14M13 6l6 6-6 6"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                )}
-              </svg>
-            </button>
-          </form>
-          <p className={`ft-msg${status === "error" ? " is-error" : ""}`} role="status" aria-live="polite">
-            {status === "error" ? msg : ""}
-          </p>
-        </div>
-      </div>
-
-      {/* Bottom Dark Bar: Copyright (Left) & Powered By (Right) */}
-      <div className="ft-bar">
-        <div className="ft-bar-in">
+        {/* Legal bar */}
+        <div className="ft-bar">
           <p className="ft-copy">{COPYRIGHT}</p>
           <p className="ft-powered">
             Powered by{" "}
-            <a
-              href="https://pulsedigimedia.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://pulsedigimedia.com/" target="_blank" rel="noopener noreferrer">
               pulsedigimedia.com
             </a>
           </p>

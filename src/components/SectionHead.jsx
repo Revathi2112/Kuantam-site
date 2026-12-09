@@ -1,9 +1,8 @@
-// Title (+ optional original sub-text). No invented eyebrow labels.
-export default function SectionHead({ title, sub, center = false }) {
+// Section title only — no invented eyebrow labels.
+export default function SectionHead({ id, title }) {
   return (
-    <header className={`sh${center ? " sh-c" : ""}`} data-rv>
-      <h2>{title}</h2>
-      {sub && <p className="sh-sub">{sub}</p>}
+    <header className="sh" data-rv>
+      <h2 id={id}>{title}</h2>
     </header>
   );
 }

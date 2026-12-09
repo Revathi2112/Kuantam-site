@@ -1,0 +1,60 @@
+/* ============================================================
+   Kuantam design tokens — bright, logo-derived palette
+   Every colour below comes from the logo: plum wordmark (#46304F) and the
+   violet (#7F3F98) → magenta (#C42B8F) gem, plus light tints of those hues.
+   No dark section backgrounds.
+   ============================================================ */
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/outfit-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  /* brand (from logo) */
+  --plum: #46304f;
+  --violet: #7f3f98;
+  --magenta: #c42b8f;
+  --magenta-text: #a81f76; /* AA on white/tints for small text */
+  --violet-text: #6b2f84;
+
+  /* light tints of the brand hues (section grounds) */
+  --white: #fff;
+  --mist: #f8f4fc;   /* lavender wash */
+  --lilac: #efe3f7;  /* stronger lavender */
+  --blush: #fdeef7;  /* pink wash */
+
+  /* text */
+  --ink: var(--plum);
+  --text: #4f3d5a;
+  --text-soft: #62506d;
+  --line: rgba(127, 63, 152, 0.18);
+
+  /* gradients: exactly the gem's violet → magenta */
+  --grad: linear-gradient(135deg, var(--violet), var(--magenta));
+  --grad-deep: linear-gradient(135deg, #7f3f98 0%, #a8307f 100%); /* white-text safe */
+  --focus: var(--violet);
+
+  /* type */
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* spacing & shape */
+  --wrap: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --sec-y: clamp(64px, 8vw, 104px);
+  --header-h: 68px;
+  --r-s: 12px;
+  --r-l: 32px;
+  --shadow: 0 30px 60px -34px rgba(127, 63, 152, 0.45);
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}

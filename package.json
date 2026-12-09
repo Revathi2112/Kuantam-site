@@ -1,7 +1,7 @@
 {
-  "name": "kuantam-site-v4",
+  "name": "kuantam-site",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

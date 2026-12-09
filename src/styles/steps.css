@@ -1,0 +1,28 @@
+/* How It Work? — an ascending staircase that stands on the section floor */
+.steps { background: var(--blush); padding-bottom: var(--sec-y); }
+.stairs { display: grid; gap: 12px; margin-top: clamp(40px, 6vw, 72px); }
+.stair {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: clamp(22px, 2.6vw, 30px); border-radius: 20px;
+}
+.stair-n { font: 700 clamp(2.25rem, 4vw, 3.25rem) / 1 var(--font-display); letter-spacing: -0.04em; }
+.stair h3 { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem); line-height: 1.15; color: inherit; }
+.stair p { margin-top: 10px; font-size: 0.9375rem; }
+
+.stair-1 { background: #fff; color: var(--text); box-shadow: var(--shadow); }
+.stair-1 h3 { color: var(--ink); }
+.stair-1 .stair-n { color: var(--magenta-text); }
+.stair-2 { margin-left: 14px; background: var(--lilac); color: #3f2c4a; }
+.stair-2 h3 { color: var(--ink); }
+.stair-2 .stair-n { color: var(--violet-text); }
+.stair-3 { margin-left: 28px; background: var(--grad-deep); color: #fff; box-shadow: var(--shadow); }
+.stair-3 .stair-n { color: #fff; opacity: 0.92; }
+
+@media (min-width: 900px) {
+  .steps { padding-bottom: 0; }
+  .stairs { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0; }
+  .stair { margin-left: 0; border-radius: 28px 28px 0 0; }
+  .stair-1 { min-height: 250px; }
+  .stair-2 { min-height: 320px; }
+  .stair-3 { min-height: 390px; }
+}

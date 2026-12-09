@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 
 // Adds .is-in to every [data-rv] element the first time it scrolls into view.
+// Without JS (or with reduced motion) content is never hidden — see base.css.
 export default function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll("[data-rv]");
